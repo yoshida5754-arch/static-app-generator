@@ -1,0 +1,19 @@
+name: Generate Static App
+
+# 実行のトリガー（GASからのカスタムイベントを受け取る）
+on:
+  repository_dispatch:
+    types: [build-static-app]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest # 動かすサーバーのOS
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        
+      - name: 導通テスト
+        run: echo "🎉 GASからの合図を受け取りました！"
+        
+      # ※ここに今後、Pythonのセットアップやスクリプト実行の指示を書いていきます
